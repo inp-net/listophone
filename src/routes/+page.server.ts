@@ -12,6 +12,9 @@ export const load: PageServerLoad = async ({}) => {
 		await listophone.getListe(env.PUBLIC_LISTE1_UID)
 	];
 
+	listes[0].color ||= '#1d4ed8';
+    listes[1].color ||= '#b91c1c';
+
 	const selectedListeId = randint(0, 1);
 	const selectedMemberId = randint(0, listes[selectedListeId].members.length - 1);
 
