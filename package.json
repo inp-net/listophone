@@ -37,7 +37,7 @@
 		"vite": "^6.1.0"
 	},
 	"type": "module",
-	"packageManager": "yarn@4.9.1",
+	"packageManager": "yarn@4.19.0",
 	"allowScripts": {
 		"@parcel/watcher": true,
 		"esbuild@0.25.12": true
