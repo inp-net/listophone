@@ -11,8 +11,10 @@
 	let { data }: PageProps = $props();
 	let { listes } = $derived(data);
 
-	selectedListeId.set(data.selectedListeId);
-	selectedMemberId.set(data.selectedMemberId);
+	$effect(() => {
+		selectedListeId.set(data.selectedListeId);
+		selectedMemberId.set(data.selectedMemberId);
+	});
 
 	let popUpActive: boolean = $state(true);
 </script>
