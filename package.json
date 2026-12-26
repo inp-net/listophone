@@ -36,9 +36,5 @@
 		"eslint-config-prettier/flat": "^10.0.1"
 	},
 	"type": "module",
-	"packageManager": "yarn@4.9.1",
-	"allowScripts": {
-		"@parcel/watcher": true,
-		"esbuild@0.25.12": true
-	}
+	"packageManager": "yarn@4.19.0"
 }
