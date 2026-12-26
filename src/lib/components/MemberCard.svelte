@@ -37,7 +37,7 @@
 		</div>
 	</div>
 	<div class="clubs">
-		{#each member.groups as club}
+		{#each member.groups as club (club.group.name)}
 			<Pills class="liste{$selectedListeId}" content={club.group.name} />
 		{/each}
 	</div>

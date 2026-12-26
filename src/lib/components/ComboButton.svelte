@@ -59,11 +59,9 @@
 	<label>
 		<Icon icon="fa-solid:caret-down" />
 		<select name="choixRole" bind:value={selectedRoleListe}>
-			{#each Object.entries(GroupRoleToText) as [role, text]}
-				{#if role !== 'members'}
-					{#if filteredIndex[role as Exclude<GroupRole, GroupRole.members>].length > 0}
-						<option value={role}>{text}</option>
-					{/if}
+			{#each Object.entries(GroupRoleToText) as [role, text] (role)}
+				{#if role !== 'members' && filteredIndex[role as Exclude<GroupRole, GroupRole.members>].length > 0}
+					<option value={role}>{text}</option>
 				{/if}
 			{/each}
 			<option value={GroupRole.members}>{GroupRoleToText.members}</option>
