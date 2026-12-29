@@ -35,13 +35,11 @@ build:
 
 check:
   stage: build
-  image: node:23-alpine
+  image: node:26-alpine
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   script:
-    - yarn install
-    - yarn add -D svelte-check
+    - npm ci
     - cp .env.example .env
-    - yarn svelte-kit sync
-    - yarn svelte-check
-    - yarn build
+    - npm run check
+    - npm run build

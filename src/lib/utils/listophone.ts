@@ -45,7 +45,7 @@ class Liste {
 			});
 	}
 
-	private async populateMembers(after?: string, reset: Boolean = true): Promise<void> {
+	private async populateMembers(after?: string, reset: boolean = true): Promise<void> {
 		if (reset) this.members = [];
 		const { data } = await query(ListeMembersQuery, { uid: this.uid, after: after });
 		this.members.push(
