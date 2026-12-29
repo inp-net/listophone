@@ -52,6 +52,6 @@ module.exports = defineConfig([
 		'**/.env.*',
 		'!**/.env.example',
 		'**/pnpm-lock.yaml',
-		'**/package-lock.json',
+		'**/package-lock.json'
 	])
 ]);
