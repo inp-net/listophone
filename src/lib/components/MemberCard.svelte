@@ -1,10 +1,10 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
-	import Pills from '$lib/components/Pills.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import noProfilPicture from '$lib/asset/no-profile-picture.webp';
-	import type { Liste, User } from '$lib/utils/types';
-	import { selectedListeId, selectedMemberId } from '$lib/stores';
+	import Pills from '#lib/components/Pills.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import noProfilPicture from '#lib/asset/no-profile-picture.webp';
+	import type { Liste, User } from '#lib/utils/types.ts';
+	import { selectedListeId, selectedMemberId } from '#lib/stores.ts';
 
 	interface Props {
 		listes: Liste[];

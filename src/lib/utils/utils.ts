@@ -1,4 +1,4 @@
-import { selectedListeId, selectedMemberId } from '$lib/stores';
+import { selectedListeId, selectedMemberId } from '#lib/stores.ts';
 import type { Liste } from './types';
 
 export function randint(start: number, end: number): number {

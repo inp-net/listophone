@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { type Liste, GroupRole } from '$lib/utils/types';
-	import Button from '$lib/components/Button.svelte';
-	import { randomMember } from '$lib/utils/utils';
+	import { type Liste, GroupRole } from '#lib/utils/types.ts';
+	import Button from '#lib/components/Button.svelte';
+	import { randomMember } from '#lib/utils/utils.ts';
 	import Icon from '@iconify/svelte';
 
 	interface Props {

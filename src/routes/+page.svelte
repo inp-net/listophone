@@ -1,12 +1,12 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import logo from '$lib/asset/logo.png';
-	import PopUpWarning from '$lib/components/PopUpWarning.svelte';
-	import MemberCard from '$lib/components/MemberCard.svelte';
-	import { selectedListeId, selectedMemberId } from '$lib/stores';
-	import ComboButton from '$lib/components/ComboButton.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import { randomMember, textColorBasedOnBackground } from '$lib/utils/utils';
+	import logo from '#lib/asset/logo.png';
+	import PopUpWarning from '#lib/components/PopUpWarning.svelte';
+	import MemberCard from '#lib/components/MemberCard.svelte';
+	import { selectedListeId, selectedMemberId } from '#lib/stores.ts';
+	import ComboButton from '#lib/components/ComboButton.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import { randomMember, textColorBasedOnBackground } from '#lib/utils/utils.ts';
 
 	let { data }: PageProps = $props();
 	let { listes } = $derived(data);
@@ -60,7 +60,7 @@
 	<Button onclick={() => randomMember(listes)}>Listeux quelconque</Button>
 
 	<footer>
-		Developed by <a href="https://churros.inpt.fr/groups/net7-n7/">net7</a>
+		Developed by <a href="https://net7.dev">net7</a>
 	</footer>
 </section>
 
