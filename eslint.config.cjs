@@ -53,6 +53,5 @@ module.exports = defineConfig([
 		'!**/.env.example',
 		'**/pnpm-lock.yaml',
 		'**/package-lock.json',
-		'**/yarn.lock'
 	])
 ]);

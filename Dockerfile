@@ -1,31 +1,28 @@
 # ==================== #
 #        BUILDER      #
 # ==================== #
-FROM node:23-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
-COPY . .
+COPY package.json package-lock.json ./
+RUN npm ci
 
-RUN yarn install
-RUN yarn run build
+COPY . .
+RUN npm run build
 
 
 # ==================== #
 #      LISTOPHONE      #
 # ==================== #
-FROM node:23-alpine AS listophone
+FROM node:26-alpine AS listophone
 
 WORKDIR /app
 
-COPY yarn.lock /app/
-COPY .yarnrc.yml /app/
-COPY .yarn/ /app/.yarn/
-COPY package.json /app/
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
-COPY --from=builder /app/build /app
-
-RUN yarn workspaces focus --all --production
+COPY --from=builder /app/build ./
 
 EXPOSE 3000
 CMD ["node", "./index.js"]
