@@ -1,70 +1,57 @@
-const {
-    defineConfig,
-    globalIgnores,
-} = require("eslint/config");
+const { defineConfig, globalIgnores } = require('eslint/config');
+const js = require('@eslint/js');
+const tsParser = require('@typescript-eslint/parser');
+const tsPlugin = require('@typescript-eslint/eslint-plugin');
+const svelte = require('eslint-plugin-svelte');
+const eslintConfigPrettier = require('eslint-config-prettier/flat');
+const globals = require('globals');
 
-const tsParser = require("@typescript-eslint/parser");
-const typescriptEslint = require("@typescript-eslint/eslint-plugin");
-const globals = require("globals");
-const parser = require("svelte-eslint-parser");
-const js = require("@eslint/js");
-
-const {
-    FlatCompat,
-} = require("@eslint/eslintrc");
-
-const compat = new FlatCompat({
-    baseDirectory: __dirname,
-    recommendedConfig: js.configs.recommended,
-    allConfig: js.configs.all
-});
-
-module.exports = defineConfig([{
-    extends: compat.extends(
-        "eslint:recommended",
-        "plugin:@typescript-eslint/recommended",
-        "plugin:svelte/recommended",
-        "prettier",
-    ),
-
-    languageOptions: {
-        parser: tsParser,
-        sourceType: "module",
-        ecmaVersion: 2020,
-
-        parserOptions: {
-            extraFileExtensions: [".svelte"],
-        },
-
-        globals: {
-            ...globals.browser,
-            ...globals.node,
-        },
-    },
-
-    plugins: {
-        "@typescript-eslint": typescriptEslint,
-    },
-}, {
-    files: ["**/*.svelte"],
-
-    languageOptions: {
-        parser: parser,
-
-        parserOptions: {
-            parser: "@typescript-eslint/parser",
-        },
-    },
-}, globalIgnores([
-    "**/.DS_Store",
-    "**/node_modules",
-    "build",
-    ".svelte-kit",
-    "package",
-    "**/.env",
-    "**/.env.*",
-    "!**/.env.example",
-    "**/pnpm-lock.yaml",
-    "**/package-lock.json",
-    "**/yarn.lock",
-])]);
+module.exports = defineConfig([
+	js.configs.recommended,
+	{
+		files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
+		languageOptions: {
+			parser: tsParser,
+			parserOptions: {
+				sourceType: 'module'
+			}
+		},
+		plugins: {
+			'@typescript-eslint': tsPlugin
+		},
+		rules: {
+			...tsPlugin.configs.recommended.rules
+		}
+	},
+	...svelte.configs['flat/recommended'],
+	{
+		languageOptions: {
+			globals: {
+				...globals.browser,
+				...globals.node
+			}
+		}
+	},
+	{
+		files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
+		languageOptions: {
+			parserOptions: {
+				parser: tsParser
+			}
+		}
+	},
+	eslintConfigPrettier,
+	...svelte.configs['flat/prettier'],
+	globalIgnores([
+		'**/.DS_Store',
+		'**/node_modules',
+		'build',
+		'.svelte-kit',
+		'package',
+		'**/.env',
+		'**/.env.*',
+		'!**/.env.example',
+		'**/pnpm-lock.yaml',
+		'**/package-lock.json'
+	])
+]);
